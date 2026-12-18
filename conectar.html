@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conectar TikTok · Tribuna Picante</title>
+<meta name="robots" content="noindex">
+<style>body{margin:0;background:#07090f;color:#e8ebf2;font:17px/1.6 system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:48px 24px}h1{color:#ffd400}
+input{width:100%;box-sizing:border-box;background:#111726;color:#fff;border:1px solid #333;border-radius:8px;padding:12px;font:16px monospace}
+button{background:#ffd400;color:#000;border:0;border-radius:8px;padding:12px 20px;font-weight:700;font-size:17px;cursor:pointer;margin-top:12px}</style></head>
+<body><main><h1>Conectar la cuenta de TikTok</h1>
+<p>Pega el <b>Client key</b> de la app (el de Sandbox mientras probamos; el de Production cuando TikTok la apruebe). El Client key es público; <b>nunca</b> pegues aquí el Client secret.</p>
+<input id="k" placeholder="Client key" autocomplete="off"><button id="go">Autorizar con TikTok</button>
+<p style="opacity:.7;font-size:14px">Entra con la cuenta @tribuna.picante. TikTok te devolverá a una página con un código.</p></main>
+<script>document.getElementById("go").onclick=()=>{const k=document.getElementById("k").value.trim();if(!k)return;
+const u=new URL("https://www.tiktok.com/v2/auth/authorize/");u.searchParams.set("client_key",k);
+u.searchParams.set("scope","user.info.basic,video.upload,video.publish");u.searchParams.set("response_type","code");
+u.searchParams.set("redirect_uri","https://lmosqueiras9-ux.github.io/tribuna-picante-web/callback.html");
+u.searchParams.set("state",Math.random().toString(36).slice(2));location.href=u.toString();};</script>
+</body></html>
